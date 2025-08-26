@@ -1,0 +1,288 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "806b2b46-83ef-4821-abee-e9d6d13f12c5",
+      "name": "When chat message received",
+      "webhookId": "4d6d1514-b5ec-4335-a713-67a3643b0179"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "18c864fc-b7ec-43db-b108-8af5cd592a1c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        192,
+        208
+      ],
+      "id": "1c5e15ed-b03d-4729-b8fc-bd7748bff173",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        32,
+        208
+      ],
+      "id": "cdba5d47-7673-4cd7-82b2-8d2a8663cd64",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "9fakeT3XYi2fChuH",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1NYCQzl1n8juFk0Lc4ZbwmxJh6WzLhJqTviKSjQVSaq8",
+          "mode": "list",
+          "cachedResultName": "Leads-Info",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NYCQzl1n8juFk0Lc4ZbwmxJh6WzLhJqTviKSjQVSaq8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NYCQzl1n8juFk0Lc4ZbwmxJh6WzLhJqTviKSjQVSaq8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name__using_to_match_', ``, 'string') }}",
+            "Contact No": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Contact_No', ``, 'string') }}",
+            "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Name"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Contact No",
+              "displayName": "Contact No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        560,
+        208
+      ],
+      "id": "8b200fa6-bf09-4f32-aaed-a5022ba000f4",
+      "name": "Updating Data1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WohOQYnzmb140tVd",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1NYCQzl1n8juFk0Lc4ZbwmxJh6WzLhJqTviKSjQVSaq8",
+          "mode": "list",
+          "cachedResultName": "Leads-Info",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NYCQzl1n8juFk0Lc4ZbwmxJh6WzLhJqTviKSjQVSaq8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NYCQzl1n8juFk0Lc4ZbwmxJh6WzLhJqTviKSjQVSaq8/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        208
+      ],
+      "id": "b78d7c07-737e-486f-a46f-e9b6f36a594e",
+      "name": "Reading Data",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WohOQYnzmb140tVd",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "1NYCQzl1n8juFk0Lc4ZbwmxJh6WzLhJqTviKSjQVSaq8",
+          "mode": "list",
+          "cachedResultName": "Leads-Info",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NYCQzl1n8juFk0Lc4ZbwmxJh6WzLhJqTviKSjQVSaq8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NYCQzl1n8juFk0Lc4ZbwmxJh6WzLhJqTviKSjQVSaq8/edit#gid=0"
+        },
+        "startIndex": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start_Row_Number', ``, 'number') }}",
+        "numberToDelete": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Number_of_Rows_to_Delete', ``, 'number') }}"
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        208
+      ],
+      "id": "c0a828e8-fe49-4bde-a0cf-9b7f39f50110",
+      "name": "Delete rows or columns",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WohOQYnzmb140tVd",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Updating Data1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reading Data": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete rows or columns": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "85fc4f9b-92b0-463d-99dc-4e0b7d7a2621",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "360cd069d9118dd54383c7c0a47f2700fcceddb0347875c3c8796a19d6d9724a"
+  },
+  "id": "apokqiPofpClRzJs",
+  "tags": []
+}
